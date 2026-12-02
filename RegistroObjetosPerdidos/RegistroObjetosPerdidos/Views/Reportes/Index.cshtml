@@ -1,0 +1,119 @@
+﻿@model IEnumerable<RegistroObjetosPerdidos.Models.Reporte>
+
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Objetos perdidos y encontrados</h1>
+        <p>Consulta y administra los objetos registrados.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Registrar objeto
+    </a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var reporte in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="report-card">
+
+                    <div class="report-card-header">
+                        <div>
+                            <span class="report-type">
+                                @reporte.Tipo
+                            </span>
+
+                            <h5>@reporte.NombreObjeto</h5>
+                        </div>
+
+                        <div class="dropdown">
+                            <button class="options-button"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-label="Opciones del reporte">
+                                ⋮
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-action="Edit"
+                                       asp-route-id="@reporte.Id">
+                                        Editar
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-action="UpdateStatus"
+                                       asp-route-id="@reporte.Id">
+                                        Cambiar estado
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-danger"
+                                       asp-action="Delete"
+                                       asp-route-id="@reporte.Id">
+                                        Eliminar
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="report-description">
+                        @reporte.Descripcion
+                    </p>
+
+                    <div class="report-information">
+                        <div>
+                            <small>Ubicación</small>
+                            <span>@reporte.Ubicacion</span>
+                        </div>
+
+                        <div>
+                            <small>Fecha del reporte</small>
+                            <span>@reporte.FechaReporte.ToString("dd/MM/yyyy")</span>
+                        </div>
+                    </div>
+
+                    <div class="report-card-footer">
+                        <span>Estado</span>
+
+                        @{
+                            var estadoClase = reporte.Estado == "Devuelto"
+                                ? "status-returned"
+                                : reporte.Estado == "Reclamado"
+                                    ? "status-claimed"
+                                    : "status-pending";
+                        }
+
+                        <span class="status-badge @estadoClase">
+                            @reporte.Estado
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <h4>No hay reportes registrados</h4>
+        <p>Cuando registres un objeto, aparecerá en esta sección.</p>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Registrar primer objeto
+        </a>
+    </div>
+}

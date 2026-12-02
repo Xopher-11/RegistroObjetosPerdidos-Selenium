@@ -1,0 +1,24 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Archivos de compilacion
+**/bin/
+**/obj/
+
+# Configuracion privada
+**/secrets.json
+**/.env
+**/.env.*
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# PyCharm
+.idea/
+
+# Archivos temporales
+*.log
