@@ -1,0 +1,283 @@
+/* Configuración general */
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    font-family: Arial, sans-serif;
+    min-width: 320px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+/* Ocultar los elementos predeterminados
+   que sustituimos por nuestro diseño en español. */
+#title,
+body > p,
+#environment-header,
+#environment,
+#results-table {
+    display: none !important;
+}
+
+.summary {
+    display: block !important;
+    width: 100%;
+}
+
+.summary__data {
+    display: block !important;
+    width: 100%;
+    flex: 1 1 auto !important;
+}
+
+.summary__data > h2,
+.summary__data > .run-count,
+.summary__data > .filter,
+.summary__reload,
+.summary__spacer,
+.controls,
+.additional-summary.summary,
+.additional-summary.postfix {
+    display: none !important;
+}
+
+.additional-summary.prefix {
+    width: 100%;
+}
+
+/* Panel de información general */
+.panel-informacion {
+    background-color: white;
+    border: 1px solid #dce2e8;
+    border-left: 5px solid #34495e;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.panel-informacion h2 {
+    color: #263b55;
+    font-size: 25px;
+    margin: 0 0 8px;
+}
+
+.nombre-proyecto {
+    color: #64748b;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Información general en columnas */
+.datos-generales {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    border-top: 1px solid #e5e9ee;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.dato {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.dato-label {
+    color: #718096;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.dato strong {
+    color: #34495e;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Sección de resultados */
+.seccion-resultados {
+    margin-top: 20px;
+}
+
+.seccion-resultados > h2 {
+    color: #263b55;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Resumen descriptivo */
+.resumen-texto {
+    background-color: white;
+    border: 1px solid #dce2e8;
+    border-radius: 7px;
+    padding: 17px 20px;
+    line-height: 1.7;
+    color: #4a5568;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Dos paneles por fila */
+.pruebas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* Panel individual de cada prueba */
+.tarjeta-prueba {
+    background-color: white;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    padding: 18px;
+    min-width: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.035);
+}
+
+.tarjeta-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.titulo-prueba {
+    min-width: 0;
+}
+
+.numero-prueba {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.titulo-prueba h3 {
+    color: #34495e;
+    font-size: 17px;
+    margin: 0;
+    line-height: 1.35;
+}
+
+/* Estado de la prueba */
+.estado {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.estado.aprobada {
+    color: #256b45;
+    background-color: #e7f5ec;
+}
+
+.estado.fallida {
+    color: #a83232;
+    background-color: #fdeaea;
+}
+
+.estado.omitida {
+    color: #8a651d;
+    background-color: #fff4d8;
+}
+
+.estado.no-ejecutada {
+    color: #596579;
+    background-color: #edf0f4;
+}
+
+/* Datos de la prueba */
+.nombre-tecnico {
+    color: #718096;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    margin: 10px 0;
+}
+
+.descripcion-prueba {
+    color: #4a5568;
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 10px 0;
+    min-height: 40px;
+}
+
+.duracion-prueba {
+    color: #526174;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* Captura de pantalla */
+.titulo-captura {
+    color: #34495e;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 17px 0 9px;
+}
+
+.contenedor-captura {
+    background-color: #f4f6f9;
+    border: 1px solid #e1e6ed;
+    border-radius: 6px;
+    padding: 5px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.captura-prueba {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.captura-no-disponible {
+    color: #718096;
+    font-size: 12px;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 850px) {
+    .pruebas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .datos-generales {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 12px;
+    }
+
+    .panel-informacion {
+        padding: 17px;
+    }
+
+    .datos-generales {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-encabezado {
+        flex-direction: column;
+    }
+}
